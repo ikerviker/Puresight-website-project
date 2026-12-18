@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://puresight-website-project.vercel.app/sitemap.xml
+Sitemap: https://www.puresightwc.com/sitemap.xml

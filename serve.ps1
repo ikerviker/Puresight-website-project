@@ -11,6 +11,8 @@ while ($listener.IsListening) {
   $path = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart("/"))
   if ($path -eq "") { $path = "index.html" }
   $file = [IO.Path]::GetFullPath((Join-Path $root $path))
+  # Clean URLs like Vercel: /contact serves contact.html
+  if (-not (Test-Path $file -PathType Leaf) -and (Test-Path "$file.html" -PathType Leaf)) { $file = "$file.html" }
   if ($file.StartsWith($root) -and (Test-Path $file -PathType Leaf)) {
     $bytes = [IO.File]::ReadAllBytes($file)
     $ext = [IO.Path]::GetExtension($file).ToLower()

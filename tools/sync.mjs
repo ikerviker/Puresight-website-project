@@ -20,18 +20,16 @@ const PAGES = {
   "404.html": "404"
 };
 const MORE = [
-  { id: "services", href: "services-offered.html", label: "Services Offered" },
-  { id: "gallery", href: "gallery.html", label: "Gallery" },
-  { id: "areas", href: "service-areas.html", label: "Service Areas" }
+  { id: "services", href: "/services-offered", label: "Services Offered" },
+  { id: "gallery", href: "/gallery", label: "Gallery" },
+  { id: "areas", href: "/service-areas", label: "Service Areas" }
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const cur = (page, id) => (page === id ? ' aria-current="page"' : "");
 
-const leaf = (cls) =>
-  `<svg class="tb-leaf${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11 10 5 20 4c-1 10-7 16-16 16z"/><path d="M4 20l9-9M9 15h4M12 12V8"/></svg>`;
-const autumnLeaf =
-  `<svg class="tb-leaf tb-autumn" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e0702f" d="M3 21C3 12 9 6 19 5c-1 10-7 16-16 16z"/><path fill="#c8432b" d="M10 21c0-6 4-11 11-12-1 7-5 12-11 12z"/></svg>`;
+const flake = (cls) =>
+  `<svg class="tb-flake${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.3l3.4-.9-.9-3.4M20.4 13.7l-3.4.9.9 3.4M6.1 18l.9-3.4-3.4-.9M17.9 6l-.9 3.4 3.4.9"/></svg>`;
 const chevron = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg>`;
 const STAR = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>`;
 const stars = (n) => `<span class="stars" role="img" aria-label="${Math.round(n)} out of 5 stars">${STAR.repeat(Math.round(n))}</span>`;
@@ -41,17 +39,17 @@ const formatDate = (iso) => { const [y, m, d] = String(iso).split("-"); return `
 function header(page) {
   const inMore = MORE.some((m) => m.id === page);
   return `
-  <a class="topbar" href="contact.html?service=bundle">
-    <span class="tb-pair">${leaf("")}${leaf("tb-flip")}</span>${autumnLeaf}
-    <span class="tb-text">Fall Special: $50 off gutter cleaning when you bundle it with a window cleaning</span>
-    ${leaf("tb-flip")}${leaf("tb-far")}
+  <a class="topbar" href="/contact">
+    ${flake("tb-side")}${flake("tb-ice")}
+    <span class="tb-text">We're closed for the winter. Send a request now to get on the spring schedule.</span>
+    ${flake("tb-ice")}${flake("tb-side")}
   </a>
   <header class="header">
     <div class="header-inner">
       <button class="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <nav class="nav" aria-label="Main">
-        <a class="nav-link" href="index.html"${cur(page, "home")}>Home</a>
-        <a class="nav-link" href="contact.html"${cur(page, "contact")}>Contact</a>
+        <a class="nav-link" href="/"${cur(page, "home")}>Home</a>
+        <a class="nav-link" href="/contact"${cur(page, "contact")}>Contact</a>
         <div class="more">
           <button class="nav-link" aria-expanded="false" aria-haspopup="true"${inMore ? ' aria-current="page"' : ""}>More ${chevron}</button>
           <div class="dropdown">
@@ -59,12 +57,12 @@ function header(page) {
           </div>
         </div>
       </nav>
-      <a class="logo" href="index.html">Puresight Window Cleaning</a>
+      <a class="logo" href="/">Puresight Window Cleaning</a>
       <div class="header-cta"><a class="btn btn-dark" href="tel:${PHONE}">Call Us Now</a></div>
     </div>
     <nav class="mobile-menu" aria-label="Mobile">
-      <a href="index.html"${cur(page, "home")}>Home</a>
-      <a href="contact.html"${cur(page, "contact")}>Contact</a>
+      <a href="/"${cur(page, "home")}>Home</a>
+      <a href="/contact"${cur(page, "contact")}>Contact</a>
       ${MORE.map((m) => `<a href="${m.href}"${cur(page, m.id)}>${m.label}</a>`).join("\n      ")}
       <a href="tel:${PHONE}">Call ${PHONE}</a>
     </nav>
@@ -76,11 +74,11 @@ function footer(page) {
   return `
   <footer class="footer">
     <nav class="footer-links" aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="services-offered.html">Services</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="service-areas.html">Service Areas</a>
-      <a href="contact.html">Free Quote</a>
+      <a href="/">Home</a>
+      <a href="/services-offered">Services</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/service-areas">Service Areas</a>
+      <a href="/contact">Free Quote</a>
     </nav>
     <p class="footer-nap">Window, gutter &amp; solar panel cleaning in Vail and across Eagle County, Colorado<br>
       <a href="tel:${PHONE}">${PHONE}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a> · Mon–Sat 8AM–5PM</p>

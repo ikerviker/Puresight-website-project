@@ -1,1 +1,11 @@
-{ "cleanUrls": true }
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "puresight-website-project.vercel.app" }],
+      "destination": "https://www.puresightwc.com/:path*",
+      "permanent": true
+    }
+  ]
+}

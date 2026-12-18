@@ -50,11 +50,9 @@ a.topbar { transition: background-color .2s ease; }
 a.topbar:hover .tb-text, a.topbar:focus-visible .tb-text { text-decoration: underline; text-underline-offset: 3px; }
 a.topbar:active { opacity: .85; }
 a.topbar:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
-.tb-leaf { width: 16px; height: 16px; flex: none; color: #9d9d9d; margin-top: -3px; }
-.tb-pair { display: inline-flex; gap: 0; margin-right: 9px; }
-.tb-pair .tb-leaf + .tb-leaf { margin-left: -2px; transform: translateY(-3px); }
-.tb-flip { transform: scaleX(-1); }
-.tb-far { margin-left: 10px; transform: rotate(-30deg); }
+.tb-flake { width: 15px; height: 15px; flex: none; }
+.tb-side { color: #8a8a8a; width: 12px; height: 12px; }
+.tb-ice { color: var(--mist); }
 
 /* ---------- header ---------- */
 .header {
@@ -265,7 +263,17 @@ a.topbar:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 }
 .hero .trust-line { color: #c4c8ce; margin-top: 22px; }
 .section-title + .trust-line { margin: -24px 0 40px; }
-.lede + .trust-line { margin: -16px 0 30px; }
+.lede + .trust-line, .season-note + .trust-line { margin: -16px 0 30px; }
+.season-note {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: -8px auto 30px;
+  padding: 14px 20px;
+  border-radius: 4px;
+  background: rgba(186, 200, 217, .22);
+  max-width: 34em;
+}
 
 /* ---------- traits (text left, photo right, photo runs to the section's bottom edge) ---------- */
 .section-traits {
@@ -671,7 +679,7 @@ a.topbar:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 }
 @media (max-width: 640px) {
   .topbar { font-size: 13px; line-height: 1.4; gap: 6px; }
-  .tb-pair, .tb-far { display: none; }
+  .tb-side { display: none; }
   .review-card { flex-basis: 86%; padding: 24px 22px 20px; }
   .reviews-summary { flex-wrap: wrap; gap: 8px 12px; }
 }
